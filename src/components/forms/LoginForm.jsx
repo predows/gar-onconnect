@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -19,9 +19,21 @@ export const LoginForm = ({ onLogin }) => {
   });
 
   const { toast } = useToast();
+  const [accountType, setAccountType] = useState('waiter');
 
   const onSubmit = async ({ email, password }) => {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+
+    const actualType = data?.user?.user_metadata?.type;
+    if (!error && actualType && actualType !== accountType) {
+      await supabase.auth.signOut();
+      toast({
+        variant: "destructive",
+        title: "Tipo de conta incorreto",
+        description: `Esta conta é de ${actualType === 'waiter' ? 'garçom' : 'restaurante'}. Selecione a opção certa.`,
+      });
+      return;
+    }
 
     if (error) {
       toast({
@@ -40,6 +52,13 @@ export const LoginForm = ({ onLogin }) => {
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="grid grid-cols-2 gap-2">
+        {[['waiter', 'Sou Garçom'], ['restaurant', 'Sou Restaurante']].map(([value, label]) => (
+          <Button key={value} type="button" variant={accountType === value ? 'default' : 'outline'} onClick={() => setAccountType(value)}>
+            {label}
+          </Button>
+        ))}
+      </div>
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" type="email" {...register("email")} />

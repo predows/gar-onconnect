@@ -26,7 +26,6 @@ export const PostJobForm = ({ onJobPosted }) => {
   const onSubmit = (data) => {
     const newJob = {
       ...data,
-      rating: (Math.random() * (5 - 4) + 4).toFixed(1), // Mock rating
     };
     onJobPosted(newJob);
     reset();

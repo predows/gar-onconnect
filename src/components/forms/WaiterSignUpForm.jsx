@@ -35,7 +35,6 @@ export const WaiterSignUpForm = ({ onSignUp }) => {
           name,
           experience,
           specialties: specialties.split(',').map(s => s.trim()),
-          rating: (Math.random() * (5 - 4.5) + 4.5).toFixed(1),
           availability: 'Disponível hoje',
           location: 'Centro, São Paulo',
           type: 'waiter',

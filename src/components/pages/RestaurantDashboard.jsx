@@ -1,3 +1,4 @@
+import EditableStat from '@/components/shared/EditableStat';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
@@ -94,10 +95,10 @@ const RestaurantDashboard = ({ onLogout, navigateTo }) => {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Garçons Ativos</p><p className="text-2xl font-bold">8</p></div><Users className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Serviços do Mês</p><p className="text-2xl font-bold">23</p></div><Calendar className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Garçons Ativos</p><EditableStat field="activeWaiters" /></div><Users className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Serviços do Mês</p><EditableStat field="monthServices" /></div><Calendar className="w-8 h-8 text-primary" /></div></div>
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Vagas Abertas</p><p className="text-2xl font-bold">{jobs.length}</p></div><Briefcase className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação Média</p><p className="text-2xl font-bold">4.8</p></div><Star className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação Média</p><EditableStat field="avgRating" /></div><Star className="w-8 h-8 text-primary" /></div></div>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-secondary/50 backdrop-blur-lg rounded-2xl p-6 mb-8 border border-border">

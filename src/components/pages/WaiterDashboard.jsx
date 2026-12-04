@@ -1,3 +1,4 @@
+import EditableStat from '@/components/shared/EditableStat';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
@@ -94,10 +95,10 @@ const WaiterDashboard = ({ onLogout, navigateTo }) => {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Hoje</p><p className="text-2xl font-bold">12</p></div><Calendar className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Ganhos do Mês</p><p className="text-2xl font-bold">R$ 2.450</p></div><DollarSign className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação</p><p className="text-2xl font-bold">4.9</p></div><Star className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Feitos</p><p className="text-2xl font-bold">47</p></div><Users className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Hoje</p><EditableStat field="jobsToday" /></div><Calendar className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Ganhos do Mês</p><EditableStat field="monthEarnings" /></div><DollarSign className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação</p><EditableStat field="rating" /></div><Star className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Feitos</p><EditableStat field="jobsDone" /></div><Users className="w-8 h-8 text-primary" /></div></div>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
