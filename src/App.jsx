@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import LandingPage from '@/components/pages/LandingPage';
 import WaiterDashboard from '@/components/pages/WaiterDashboard';
 import RestaurantDashboard from '@/components/pages/RestaurantDashboard';
@@ -10,6 +10,7 @@ import { supabase } from '@/lib/customSupabaseClient';
 function App() {
   const { user, loading, signOut } = useAuth();
   const [view, setView] = useState('landing');
+  const justSignedUp = useRef(false);
   const [userType, setUserType] = useState(null);
   const [currentUserProfile, setCurrentUserProfile] = useState(null);
 
@@ -26,7 +27,7 @@ function App() {
           // Profile might not exist yet, this is fine during signup
         } else if (error) {
           console.error('Error fetching profile:', error);
-        } else if (profile) {
+        } else if (profile && !justSignedUp.current) {
           setCurrentUserProfile(profile);
           setUserType(profile.user_type);
           setView('dashboard');
@@ -48,10 +49,9 @@ function App() {
     setView('signup');
   };
 
-  const handleSignUpSuccess = (profile) => {
-    setCurrentUserProfile(profile);
-    setUserType(profile.user_type);
-    setView('dashboard');
+  const handleSignUpSuccess = () => {
+    justSignedUp.current = true;
+    setView('landing');
   };
 
   const handleLogout = async () => {
@@ -93,7 +93,7 @@ function App() {
     } else {
       switch (view) {
         case 'signup':
-          return <SignUpPage userType={userType} onSignUpSuccess={handleSignUpSuccess} onBack={() => setView('landing')} />;
+          return <SignUpPage userType={userType} onSignUp={handleSignUpSuccess} onBack={() => setView('landing')} />;
         case 'landing':
         default:
           return <LandingPage onSelectUserType={handleSelectUserType} />;

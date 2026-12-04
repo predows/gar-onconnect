@@ -59,11 +59,6 @@ const LandingPage = ({ onSelectUserType }) => {
               <Button>Cadastre-se Agora</Button>
             </motion.div>
           </motion.div>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.6 }} className="mt-12 grid md:grid-cols-3 gap-6 text-center">
-            <div className="text-foreground"><div className="text-3xl font-bold text-primary">500+</div><div className="text-muted-foreground">Garçons Cadastrados</div></div>
-            <div className="text-foreground"><div className="text-3xl font-bold text-primary">200+</div><div className="text-muted-foreground">Restaurantes Parceiros</div></div>
-            <div className="text-foreground"><div className="text-3xl font-bold text-primary">1000+</div><div className="text-muted-foreground">Trabalhos Realizados</div></div>
-          </motion.div>
         </motion.div>
       </div>
     </div>
