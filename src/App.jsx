@@ -23,14 +23,19 @@ function App() {
           .eq('id', user.id)
           .single();
 
+        const metaType = user.user_metadata?.type;
+        if (metaType) setUserType(metaType);
+        const skipDashboard = justSignedUp.current;
+        justSignedUp.current = false;
+        if (!skipDashboard && metaType) setView('dashboard');
         if (error && error.code === 'PGRST116') {
           // Profile might not exist yet, this is fine during signup
         } else if (error) {
           console.error('Error fetching profile:', error);
-        } else if (profile && !justSignedUp.current) {
+        } else if (profile) {
           setCurrentUserProfile(profile);
-          setUserType(profile.user_type);
-          setView('dashboard');
+          if (profile.user_type) setUserType(profile.user_type);
+          if (!skipDashboard) setView('dashboard');
         }
       } else {
         setView('landing');

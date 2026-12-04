@@ -1,3 +1,4 @@
+import { MyRating, RatePanel } from '@/components/shared/Ratings';
 import EditableStat from '@/components/shared/EditableStat';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
@@ -97,9 +98,11 @@ const WaiterDashboard = ({ onLogout, navigateTo }) => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Hoje</p><EditableStat field="jobsToday" /></div><Calendar className="w-8 h-8 text-primary" /></div></div>
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Ganhos do Mês</p><EditableStat field="monthEarnings" /></div><DollarSign className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação</p><EditableStat field="rating" /></div><Star className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação</p><MyRating /></div><Star className="w-8 h-8 text-primary" /></div></div>
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Trabalhos Feitos</p><EditableStat field="jobsDone" /></div><Users className="w-8 h-8 text-primary" /></div></div>
         </motion.div>
+
+        <RatePanel target="restaurant" />
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <h2 className="text-2xl font-bold text-foreground mb-6">Oportunidades Disponíveis ({filteredJobs.length})</h2>

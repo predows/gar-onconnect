@@ -1,3 +1,4 @@
+import { MyRating, RatePanel } from '@/components/shared/Ratings';
 import EditableStat from '@/components/shared/EditableStat';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
@@ -98,8 +99,10 @@ const RestaurantDashboard = ({ onLogout, navigateTo }) => {
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Garçons Ativos</p><EditableStat field="activeWaiters" /></div><Users className="w-8 h-8 text-primary" /></div></div>
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Serviços do Mês</p><EditableStat field="monthServices" /></div><Calendar className="w-8 h-8 text-primary" /></div></div>
           <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Vagas Abertas</p><p className="text-2xl font-bold">{jobs.length}</p></div><Briefcase className="w-8 h-8 text-primary" /></div></div>
-          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação Média</p><EditableStat field="avgRating" /></div><Star className="w-8 h-8 text-primary" /></div></div>
+          <div className="bg-secondary rounded-2xl p-6 text-foreground border border-border"><div className="flex items-center justify-between"><div><p className="text-muted-foreground">Avaliação Média</p><MyRating /></div><Star className="w-8 h-8 text-primary" /></div></div>
         </motion.div>
+
+        <RatePanel target="waiter" />
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-secondary/50 backdrop-blur-lg rounded-2xl p-6 mb-8 border border-border">
           <h3 className="text-xl font-bold text-foreground mb-4">Encontrar Garçons</h3>
